@@ -7,10 +7,13 @@ def get_requirements(file_path:str)->List:
     requirements=[]
     with open(file_path) as file_obj:
         requirements=file_obj.readlines()
-        requirements=[req.replace("/n","") for req in requirements]
+        requirements=[req.strip() for req in requirements]
+        requirements=[req for req in requirements if req]
 
         if HYPEN_dot in requirements:
             requirements.remove(HYPEN_dot)
+
+    return requirements
 
 
 setup(

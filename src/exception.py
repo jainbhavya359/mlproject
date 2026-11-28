@@ -1,5 +1,5 @@
 import sys
-import logging
+from src.logger import logging
 
 def error_message_detail(error, error_detail):
     _,_,exc_tb=error_detail.exc_info()
@@ -25,6 +25,6 @@ if __name__=="__main__":
         a=1
         b=0
         c=a/b
-    except Exception as error:
+    except Exception as e:
         logging.info("Divide by zero error")
-        raise CustomException(error, sys)
+        raise CustomException(e, sys)
